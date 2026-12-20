@@ -91,3 +91,5 @@ footer p { margin: 4px 0; }
   .net { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+.crash { padding: 80px 0; max-width: 640px; }

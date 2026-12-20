@@ -1,8 +1,13 @@
 import { toAse1, shortAse1 } from '@asentum/connect';
 
 export function parseMaybe(v) {
+  // Only decode JSON objects/arrays. Big integer strings (balances, supply)
+  // must stay strings so BigInt() keeps every digit.
+  if (typeof v === 'number' || typeof v === 'bigint') return String(v);
   if (typeof v !== 'string') return v;
-  try { return JSON.parse(v); } catch { return v; }
+  const t = v.trim();
+  if (!(t.startsWith('{') || t.startsWith('['))) return v;
+  try { return JSON.parse(t); } catch { return v; }
 }
 
 export async function view(client, addr, method, args = []) {
