@@ -100,7 +100,11 @@ export default function LanternCanvas({ litKeys = [], mine = null, flare = 0 }) 
         if (who) {
           const tw = reduce ? 1 : 0.75 + 0.25 * Math.sin(now / 300 + i);
           ctx.fillStyle = isMine ? `rgba(255,236,190,${tw})` : `rgba(242,165,65,${0.55 + 0.4 * tw})`;
-          ctx.beginPath(); ctx.arc(x, y, isMine ? 4.2 : 3.1, 0, Math.PI * 2); ctx.fill();
+          const hr = ctx.createRadialGradient(x, y, 0, x, y, isMine ? 16 : 12);
+          hr.addColorStop(0, 'rgba(242,165,65,0.45)'); hr.addColorStop(1, 'rgba(242,165,65,0)');
+          ctx.fillStyle = hr; ctx.beginPath(); ctx.arc(x, y, isMine ? 16 : 12, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = isMine ? `rgba(255,236,190,${tw})` : `rgba(242,165,65,${0.65 + 0.35 * tw})`;
+          ctx.beginPath(); ctx.arc(x, y, isMine ? 5 : 4, 0, Math.PI * 2); ctx.fill();
           if (isMine) { ctx.strokeStyle = 'rgba(255,236,190,0.5)'; ctx.beginPath(); ctx.arc(x, y, 8, 0, Math.PI * 2); ctx.stroke(); }
         } else {
           ctx.fillStyle = `rgba(95,168,160,${0.18 + 0.5 * ripple})`;
