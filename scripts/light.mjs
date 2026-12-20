@@ -1,0 +1,13 @@
+import { AsentumClient, AsentumWallet } from '@asentum/sdk';
+import fs from 'fs';
+const client = new AsentumClient('https://testnet.asentum.com');
+const k = JSON.parse(fs.readFileSync(process.env.DEPLOYER_KEY_FILE || '.secrets/deployer.json'));
+const w = AsentumWallet.fromSecretKey(client, k.secretKeyHex, k.publicKeyHex);
+const L = JSON.parse(fs.readFileSync('deployment.json')).lantern;
+const tx = await w.sendCall({ to: L, method: 'light', args: [process.argv[2] || 'first light on the testnet'], gasLimit: 600000n });
+const r = await tx.wait({ until: 'final' });
+console.log('light tx', tx.hash, r.success, r.error || '', r.returnValue);
+const again = await w.sendCall({ to: L, method: 'light', args: ['again'], gasLimit: 600000n }).catch(e => ({ err: e.message }));
+if (again.hash) { const r2 = await again.wait(); console.log('second light same day ->', r2.success, r2.error); } else console.log(again);
+console.log(await client.view(L, 'recent', []));
+console.log((await client.getBalance(w.address)).balance);

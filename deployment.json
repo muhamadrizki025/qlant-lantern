@@ -1,0 +1,10 @@
+{
+  "network": "asentum-testnet",
+  "chainId": 1423,
+  "lantern": "ase124glwkz08sfeg0py9du5d5tjvu7xshu3nlvzkl",
+  "deployTx": "0xa30f0b6d963b1612cf49236bda6e696b8152871c02d1e1e57e7301e4b4c46a52",
+  "initTx": "0xb061bf700460e7d724f8286ef944a2df49600e9df9d82f4c3fdd1a3484c683b4",
+  "token": "ase1pfny0s084y72l2292tp00geuylq6nhrqfwfyan",
+  "keeper": "ase1tks4hk3hf02ypxjca6swhkpptgj8ecstr29rhc",
+  "deployer": "ase1hnsfmug29sx0f5rg4kcmk4yhdd8a9ym4mnn95d"
+}

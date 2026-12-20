@@ -1,0 +1,19 @@
+{
+  "name": "qlant-lantern",
+  "version": "1.0.0",
+  "description": "Quantum Lantern: daily check-in dapp for QLANT on the Asentum testnet",
+  "scripts": {
+    "test": "node test/lantern.test.mjs && node test/validate.mjs",
+    "test:live": "node test/real-token.mjs",
+    "deploy": "node scripts/deploy.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@asentum/mcp": "^0.2.1",
+    "@asentum/sdk": "^0.3.3"
+  },
+  "type": "module",
+  "private": true
+}
